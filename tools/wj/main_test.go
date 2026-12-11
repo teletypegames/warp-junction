@@ -35,3 +35,15 @@ func TestVerifyRejectsJunk(t *testing.T) {
 		}
 	}
 }
+
+func TestVerifyTakesAGameWithoutFlips(t *testing.T) {
+	l, err := gen.Endless(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, _ := gen.Bot{Every: 1 << 30}.Play(l, gen.MaxFrames)
+	v := check(fmt.Sprintf("endless 0 %d -", r.Frame))
+	if !v.OK || v.Score != r.Score {
+		t.Fatalf("verdict %+v, idle result %+v", v, r)
+	}
+}

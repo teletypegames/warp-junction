@@ -167,6 +167,9 @@ func check(line string) verdict {
 	if err != nil || end <= 0 || end > 0xffff {
 		return verdict{Error: "frame"}
 	}
+	if f[3] == "-" {
+		f[3] = ""
+	}
 	raw, err := hex.DecodeString(f[3])
 	if err != nil || len(raw)%3 != 0 {
 		return verdict{Error: "flips"}
