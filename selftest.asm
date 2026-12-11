@@ -13,6 +13,7 @@ selftest
         lda #WHITE
         sta text_col
         lda #<st_title
+        ldx #>st_title
         jsr print_at
         lda #0
         sta st_n

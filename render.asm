@@ -664,7 +664,7 @@ draw_hud_labels
         jsr print_num
         lda #COL_HUD
         sta text_col
-        lda #29
+        lda #27
         sta tmp1
         lda level_label
         ldx level_label+1

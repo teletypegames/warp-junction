@@ -30,27 +30,9 @@ start
 !ifdef AUTOPLAY {
         jmp selftest
 }
-        lda #0
-        sta lv_index
--       lda lv_index                    ; for now: the campaign, one level after the other
-        jsr campaign_ptr
-        lda #<system_names
-        sta status_label
-        lda #>system_names
-        sta status_label+1
-        jsr play_level
-        lda #60
-        jsr wait_frames
-        lda outcome
-        cmp #WON
-        bne -
-        inc lv_index
-        lda lv_index
-        cmp #CAMPAIGN_LEVELS
-        bcc -
-        lda #0
-        sta lv_index
-        jmp -
+        jsr load_game
+        jsr splash
+        jmp title
 
 ; campaign_ptr: ptr1 = campaign level A
 campaign_ptr
@@ -70,7 +52,6 @@ campaign_ptr
 ++      dex
         bne -
 +       rts
-lv_index !byte 0
 
 !source "irq.asm"
 !source "input.asm"
@@ -79,6 +60,8 @@ lv_index !byte 0
 !source "sim.asm"
 !source "render.asm"
 !source "game.asm"
+!source "menu.asm"
+!source "flow.asm"
 !ifdef AUTOPLAY {
 !source "selftest.asm"
 }
@@ -89,6 +72,8 @@ lv_index !byte 0
 
 * = DATA
 !source "levels/levels.asm"
+!source "text.asm"
+!source "save.asm"
 !ifdef AUTOPLAY {
 !source "levels/selftest.asm"
 }

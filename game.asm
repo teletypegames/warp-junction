@@ -11,6 +11,7 @@ play_level
         sta cur_h
         sta cur_v
         sta cur_gate
+        sta quit
         sta rflips
         sta rflips+1
         lda #<REPLAY
@@ -23,7 +24,15 @@ play_level
 pl_frame
         jsr wait_frame
         jsr read_input
-        jsr move_cursor
+        lda key
+        cmp #KEY_STOP
+        bne +
+        lda #1
+        sta quit
+        lda #LOST
+        sta outcome
+        rts
++       jsr move_cursor
         lda joy_new
         and #JOY_FIRE
         bne +
@@ -31,7 +40,31 @@ pl_frame
         cmp #KEY_SPACE
         bne ++
 +       jsr flip_cursor
-++      jsr sim_step
+++      lda delivered
+        sta pl_dl
+        lda flarecd
+        sta pl_fl
+        lda meteorcd
+        sta pl_me
+        jsr sim_step
+        lda flarecd                     ; an event or a ship out makes a sound
+        cmp pl_fl
+        beq +
+        bcc +
+        lda #SFX_FLARE
+        jsr sfx
++       lda meteorcd
+        cmp pl_me
+        beq +
+        bcc +
+        lda #SFX_METEOR
+        jsr sfx
++       lda delivered
+        cmp pl_dl
+        beq +
+        lda #SFX_DELIVER
+        jsr sfx
++
         jsr draw_ships
         jsr draw_gates
         lda frame
@@ -44,16 +77,32 @@ pl_frame
         bne +
         jsr draw_hud
 +       lda outcome
-        beq pl_frame
+        bne +
+        jmp pl_frame
++       ldx #SFX_WIN
+        cmp #WON
+        beq +
+        ldx #SFX_LOSE
++       txa
+        jsr sfx
         jsr draw_lanes
         jsr draw_hud
         rts
+pl_dl !byte 0
+pl_fl !byte 0
+pl_me !byte 0
+
+quit !byte 0                            ; set when the player left with run/stop
 
 ; flip_cursor: flips the gate under the cursor and records it
 flip_cursor
         lda cur_gate
         jsr sim_flip
-        bcc +
+        bcs ++
+        lda #SFX_DENIED
+        jmp sfx
+++      lda #SFX_FLIP
+        jsr sfx
         lda rp+1
         cmp #>REPLAY_END
         bcs +

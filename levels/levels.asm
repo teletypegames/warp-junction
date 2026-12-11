@@ -133,3 +133,9 @@ system_names
         !scr "vega docks", 0
         !scr "helios reach", 0
         !scr "orion belt", 0
+
+; the password that opens system 2, 3, 4: four letters each
+passwords
+        !scr "wsmh"
+        !scr "gmxr"
+        !scr "tjjb"

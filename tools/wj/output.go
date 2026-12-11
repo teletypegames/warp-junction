@@ -43,6 +43,10 @@ func levelsAsm(s *gen.Set) string {
 	for _, n := range gen.SystemNames {
 		fmt.Fprintf(&b, "        !scr %q, 0\n", strings.ToLower(n))
 	}
+	b.WriteString("\n; the password that opens system 2, 3, 4: four letters each\npasswords\n")
+	for k := 1; k < len(gen.SystemNames); k++ {
+		fmt.Fprintf(&b, "        !scr %q\n", Password(s, k))
+	}
 	return b.String()
 }
 
@@ -68,4 +72,22 @@ func selftestAsm(s *gen.Set) string {
 		bytesLine(&b, raw)
 	}
 	return b.String()
+}
+
+const pwLetters = "bcdfghjklmnprstvwxz"
+
+// Password is the four-letter password of system k (1-based after the first), made from its levels' seeds.
+func Password(s *gen.Set, k int) string {
+	h := uint32(2166136261)
+	for i := k * gen.PerSystem; i < (k+1)*gen.PerSystem; i++ {
+		for _, c := range s.Campaign[i].Bytes() {
+			h = (h ^ uint32(c)) * 16777619
+		}
+	}
+	out := make([]byte, 4)
+	for i := range out {
+		out[i] = pwLetters[h%uint32(len(pwLetters))]
+		h /= uint32(len(pwLetters))
+	}
+	return string(out)
 }
