@@ -254,3 +254,4 @@ cur_h       = $3c
 cur_v       = $3d
 blink       = $3e
 mode        = $3f                       ; MODE_*
+cur_gate    = $40

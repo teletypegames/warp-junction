@@ -22,17 +22,63 @@ start
         sta CPU_PORT
         jsr screen_init
         jsr sound_init
+        lda #0
+        sta frame_count
+        sta frame_count+1
+        jsr gen_ships
         jsr irq_init
 !ifdef AUTOPLAY {
         jmp selftest
 }
-        jmp *
+        lda #0
+        sta lv_index
+-       lda lv_index                    ; for now: the campaign, one level after the other
+        jsr campaign_ptr
+        lda #<system_names
+        sta status_label
+        lda #>system_names
+        sta status_label+1
+        jsr play_level
+        lda #60
+        jsr wait_frames
+        lda outcome
+        cmp #WON
+        bne -
+        inc lv_index
+        lda lv_index
+        cmp #CAMPAIGN_LEVELS
+        bcc -
+        lda #0
+        sta lv_index
+        jmp -
+
+; campaign_ptr: ptr1 = campaign level A
+campaign_ptr
+        sta tmp1
+        lda #<campaign_levels
+        sta ptr1
+        lda #>campaign_levels
+        sta ptr1+1
+        ldx tmp1
+        beq +
+-       lda ptr1
+        clc
+        adc #LV_SIZE
+        sta ptr1
+        bcc ++
+        inc ptr1+1
+++      dex
+        bne -
++       rts
+lv_index !byte 0
 
 !source "irq.asm"
 !source "input.asm"
 !source "sound.asm"
 !source "screen.asm"
 !source "sim.asm"
+!source "render.asm"
+!source "game.asm"
 !ifdef AUTOPLAY {
 !source "selftest.asm"
 }
