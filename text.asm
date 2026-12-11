@@ -89,5 +89,22 @@ txt_shift_end !scr "the shift is over", 0
 txt_new_best  !scr "a place on the board! your initials:", 0
 txt_board     !scr "leaderboard", 0
 txt_board_loc !scr "this machine - endless shift", 0
-txt_no_net    !scr "the daily challenge needs the network", 0
+txt_no_net    !scr "the daily challenge needs the network:", 0
+txt_no_net2   !scr "a c64 ultimate with its network on", 0
+txt_no_reach  !scr "the junction network does not answer", 0
+txt_calling   !scr "calling the junction network...", 0
+txt_rank      !scr "network rank:", 0
+txt_unsent    !scr "the score stays on this machine", 0
+txt_daily     !scr "daily", 0
+txt_net_daily !scr "network - today's challenge", 0
+txt_net_endless !scr "network - endless shift", 0
+txt_empty     !scr "no games on this list yet", 0
+txt_board_net !scr "fire: back   n: the network's lists", 0
+page_pair
+        !scr "to put your account's name", 0
+        !scr "on the network's lists, call", 0
+        !scr "warp junction bbs", 0
+        !scr "(telnet teletypegames.org 2339),", 0
+        !scr "choose 'link my game' and type:", 0
+        !byte PAGE_END
 txt_level     !scr "junction  -", 0

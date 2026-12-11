@@ -485,6 +485,7 @@ endless
         lda frame_count
         and #ENDLESS_MAPS-1
         sta tmp1
+        sta en_map
         lda #<endless_levels
         sta ptr1
         lda #>endless_levels
@@ -519,30 +520,23 @@ endless
         ldy #10
         jsr print_centre
         lda quit
-        bne +
+        bne ++
         jsr top_place
+        sta en_place
         cmp #$ff
         beq +
-        pha
         jsr enter_initials
-        pla
+        lda en_place
         jsr top_insert
         jsr save_game
++       jsr endless_net
+        lda en_place
+        cmp #$ff
+        beq ++
+        jsr wait_fire
         jmp leaderboard
-+       jmp wait_fire
-
-; daily: the day's challenge comes from the leaderboard server
-daily
-        jsr clear_screen
-        lda #LGREY
-        sta text_col
-        lda #<txt_no_net
-        sta ptr3
-        lda #>txt_no_net
-        sta ptr3+1
-        ldy #12
-        jsr print_centre
-        jmp wait_fire
+++      jmp wait_fire
+en_place !byte 0
 
 ; leaderboard: the local top 10 of the endless shift
 leaderboard
@@ -619,7 +613,29 @@ lb_loop
         lda tmp6
         cmp #TOP_N
         bne lb_loop
-        jmp wait_fire
+        jsr net_here
+        bcs +
+        lda #DGREY
+        sta text_col
+        lda #<txt_board_net
+        sta ptr3
+        lda #>txt_board_net
+        sta ptr3+1
+        ldy #23
+        jsr print_centre
+        jsr wait_release
+-       jsr wait_frame
+        jsr read_input
+        lda key
+        cmp #"N"
+        bne ++
+        jmp net_lists
+++      cmp #KEY_STOP
+        beq ++
+        jsr any_press
+        bcc -
+++      rts
++       jmp wait_fire
 lb_off !byte 0
 lb_ini !fill 3, 0
        !byte 0

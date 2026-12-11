@@ -13,11 +13,30 @@ a version tag releases it.
 - A queue longer than the limit fills the gate's overload meter, a short one drains it. A full meter collapses the gate and ends the level.
 - Get the level's quota of ships through to win it.
 
+## Online leaderboard
+
+On a C64 Ultimate with its Command Interface and network turned on, the game calls Warp Junction BBS
+(`telnet teletypegames.org 2339`) through the Ultimate's network target (`net.asm`):
+
+- **Daily challenge**: the day's map comes from the board, and the game you play goes back to it.
+- **Endless shift**: the score goes up after the local top 10.
+- **Leaderboard**, then `N`: the network's lists of the endless shift and of today, and a six-letter code.
+  Type it on the board under *Link my game*, logged in, and your account's name stands for your game.
+
+The game sends its flips (the replay), not just a score: the board plays them through again with the
+same rule book (`tools/wj verify`) and counts only what that gives. The game keeps its token in `WJ.SAVE`.
+Without the network the campaign, the endless shift and the local top 10 work as before.
+
+For a test board elsewhere, build with `-DNETHOST=1 -I <folder>`, the folder holding `nethost.asm`
+with the host as `!text "<host>", 0`.
+
 ## Build
 
 ```sh
 make build   # acme -f cbm -o warp-junction.prg main.asm
 make run     # in VICE (x64sc)
+make check   # the rule book's tests and the levels against the generator
+make selftest  # the 6502 rules against the Go rules, in VICE (selftest.png)
 ```
 
 Or open the folder in the dev container (`.devcontainer/`): it has the same toolchain as the pipeline.

@@ -62,6 +62,7 @@ campaign_ptr
 !source "game.asm"
 !source "menu.asm"
 !source "flow.asm"
+!source "net.asm"
 !ifdef AUTOPLAY {
 !source "selftest.asm"
 }
@@ -74,6 +75,7 @@ campaign_ptr
 !source "levels/levels.asm"
 !source "text.asm"
 !source "save.asm"
+!source "net_data.asm"
 !ifdef AUTOPLAY {
 !source "levels/selftest.asm"
 }
