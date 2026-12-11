@@ -2,7 +2,10 @@
 # Makefile – C64 project builder (ACME + VICE)
 # -----------------------------------------
 
-PROJECT = warp-junction
+PROJECT  = warp-junction
+DISKNAME = WARP JUNCTION
+DISKID   = TT
+PRGNAME  = warp junction
 
 ASM    = acme
 EMU    = x64sc
@@ -10,6 +13,7 @@ SRC    = main.asm
 SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm) $(wildcard levels/*.asm)
 WJ     = cd tools/wj && go run . -root ../..
 TARGET ?= $(PROJECT).prg
+DISK   = $(PROJECT).d64
 
 METADATA = $(firstword $(wildcard we.metadata.json metadata.json) we.metadata.json)
 
@@ -32,13 +36,22 @@ else
 	@exit 1
 endif
 
-build: $(TARGET)
+build: $(DISK)
 
 $(TARGET): $(SRCS)
 	$(ASM) -f cbm -o $(TARGET) $(SRC)
 
+# the release is the disk: the game keeps WJ.SAVE on it (cc1541 in CI, c1541 of VICE on a desktop)
+$(DISK): $(TARGET)
+	rm -f $@
+	@if command -v cc1541 >/dev/null 2>&1; then \
+	  cc1541 -q -n "$(DISKNAME)" -i "$(DISKID)" -f "$(PRGNAME)" -w $(TARGET) $@; \
+	else \
+	  c1541 -format "$(DISKNAME),$(DISKID)" d64 $@ -write $(TARGET) "$(PRGNAME)" >/dev/null; \
+	fi
+
 run: build
-	$(EMU) $(TARGET)
+	$(EMU) -autostart $(DISK)
 
 check: build
 	cd tools/wj && go vet ./... && go test ./...
@@ -54,7 +67,7 @@ selftest:
 	$(EMU) -console -warp -autostartprgmode 1 -limitcycles 1500000000 -exitscreenshot selftest.png $(PROJECT)-selftest.prg >/dev/null 2>&1 || true
 
 clean:
-	rm -f $(TARGET) selftest.png $(PROJECT)-*.prg $(PROJECT)-*.metadata.json $(VERSION_FILE)
+	rm -f $(TARGET) $(DISK) selftest.png $(PROJECT)-*.prg $(PROJECT)-*.metadata.json $(VERSION_FILE)
 
 rebuild: clean build
 

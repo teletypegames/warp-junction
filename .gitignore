@@ -4,3 +4,4 @@ build/
 .version
 *.prg
 selftest.png
+*.d64

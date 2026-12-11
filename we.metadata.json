@@ -3,7 +3,9 @@
   "title": "Warp Junction",
   "author": "Teletype Games",
   "desc": "A hyperspace traffic control game for the Commodore 64: flip the polarity of jump gates, keep the ship queues short, let couriers through and chase the daily challenge on the online leaderboard.",
+  "site": "https://wiki.teletypegames.org/projects/warp-junction",
+  "repo": "https://git.teletypegames.org/games/warp-junction",
   "license": "MIT",
   "category": "game",
-  "version": "0.1.0"
+  "version": "1.0.0"
 }
