@@ -7,7 +7,8 @@ PROJECT = warp-junction
 ASM    = acme
 EMU    = x64sc
 SRC    = main.asm
-SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm)
+SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm) $(wildcard levels/*.asm)
+WJ     = cd tools/wj && go run . -root ../..
 TARGET ?= $(PROJECT).prg
 
 METADATA = $(firstword $(wildcard we.metadata.json metadata.json) we.metadata.json)
@@ -40,12 +41,23 @@ run: build
 	$(EMU) $(TARGET)
 
 check: build
+	cd tools/wj && go vet ./... && go test ./...
+	$(WJ) check
+
+# levels/levels.asm and levels/selftest.asm from the generator (commit the result)
+levels:
+	$(WJ) generate
+
+# plays the self-test games in the emulator; the result screen is selftest.png
+selftest:
+	$(ASM) -f cbm -DAUTOPLAY=1 -o $(PROJECT)-selftest.prg $(SRC)
+	$(EMU) -console -warp -autostartprgmode 1 -limitcycles 1500000000 -exitscreenshot selftest.png $(PROJECT)-selftest.prg >/dev/null 2>&1 || true
 
 clean:
-	rm -f $(TARGET) $(PROJECT)-*.prg $(PROJECT)-*.metadata.json $(VERSION_FILE)
+	rm -f $(TARGET) selftest.png $(PROJECT)-*.prg $(PROJECT)-*.metadata.json $(VERSION_FILE)
 
 rebuild: clean build
 
 rebuildrun: clean build run
 
-.PHONY: all deps build run check clean rebuild rebuildrun
+.PHONY: all deps build run check levels selftest clean rebuild rebuildrun
