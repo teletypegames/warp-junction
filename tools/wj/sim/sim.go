@@ -14,8 +14,8 @@ const (
 	MeteorTicks = 63  // a meteor swarm closes a lane this many ticks
 	FlareFirst  = 150 // ticks before the first flare
 	MeteorFirst = 200
-	FlareEvery  = 200 // ticks between flares, plus up to 127
-	MeteorEvery = 250
+	FlareEvery  = 120 // ticks between flares, plus up to 127
+	MeteorEvery = 120
 	NoGate      = 0xff
 )
 

@@ -106,12 +106,13 @@ func Campaign(i int) (*sim.Level, error) {
 	if sys >= 3 {
 		l.Flags |= sim.FlagMeteor
 	}
-	every := Reaction(i)
-	for try := 0; try < 200; try++ {
-		l.HRows, l.HEast, l.VCols, l.VSouth = layout(r, sh.nh, sh.nv)
-		l.Seed = seed16(r)
-		if tune(l, i, every) {
-			return l, l.Validate()
+	for every := Reaction(i); every >= Reaction(i)-15; every -= 5 {
+		for try := 0; try < 100; try++ {
+			l.HRows, l.HEast, l.VCols, l.VSouth = layout(r, sh.nh, sh.nv)
+			l.Seed = seed16(r)
+			if tune(l, i, every) {
+				return l, l.Validate()
+			}
 		}
 	}
 	return nil, fmt.Errorf("level %d: no layout fits the difficulty", i+1)

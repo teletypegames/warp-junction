@@ -10,5 +10,10 @@
       }
     }
   },
-  "exports": {}
+  "exports": {
+    "assets_src/charset.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/charset.asm"
+    }
+  }
 }
