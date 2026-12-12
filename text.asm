@@ -50,12 +50,6 @@ page_credits
         !byte 0
         !scr "(c) 2026 teletype games", 0
         !byte 0
-        !scr "mr.zero - tasnadi zsolt", 0
-        !scr "mr.one - tari balazs", 0
-        !scr "mr.two - timar zoltan", 0
-        !scr "mr.three - mezo bela", 0
-        !scr "mr.four - balint bence", 0
-        !byte 0
         !scr "inspired by the original", 0
         !scr "traffic (1984)", 0
         !scr "published by quicksilva", 0
