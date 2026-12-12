@@ -25,7 +25,7 @@ On a C64 Ultimate with its Command Interface and network turned on, the game cal
 
 The game sends its flips (the replay), not just a score: the board plays them through again with the
 same rule book (`tools/wj verify`) and counts only what that gives. The game keeps its token in `WJ.SAVE`.
-Without the network the campaign, the endless shift and the local top 10 work as before.
+Without the network the campaign, the endless shift and the local top 10 work as before; with no Command Interface (a plain C64, or an Ultimate with it switched off) the menu leaves out the daily challenge.
 
 For a test board elsewhere, build with `-DNETHOST=1 -I <folder>`, the folder holding `nethost.asm`
 with the host as `!text "<host>", 0`.

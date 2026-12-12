@@ -9,6 +9,7 @@ GLYPH_T     = 134
 GLYPH_G     = 135
 MENU_ROW    = 15
 MENU_COL    = 13
+MENU_DAILY  = 2                         ; the daily challenge, hidden without the Command Interface
 
 ; splash: the giant TTG, TELETYPE GAMES / PRESENTS, a blue wash
 splash
@@ -270,7 +271,17 @@ title
         sta ptr3+1
         ldy #24
         jsr print_centre
-        jsr draw_menu
+        lda #$ff                        ; with no Command Interface the daily challenge is hidden
+        sta menu_skip
+        jsr net_here
+        bcc +
+        lda #MENU_DAILY
+        sta menu_skip
+        lda menu_pos
+        cmp #MENU_DAILY
+        bne +
+        dec menu_pos
++       jsr draw_menu
         jsr wait_release
 ti_loop
         jsr wait_frame
@@ -306,14 +317,22 @@ ti_up
         lda menu_pos
         beq ti_loop
         dec menu_pos
-        jsr draw_menu
+        lda menu_pos
+        cmp menu_skip
+        bne +
+        dec menu_pos
++       jsr draw_menu
         jmp ti_loop
 ti_down
         lda menu_pos
         cmp #MENU_ITEMS-1
         beq ti_loop
         inc menu_pos
-        jsr draw_menu
+        lda menu_pos
+        cmp menu_skip
+        bne +
+        inc menu_pos
++       jsr draw_menu
         jmp ti_loop
 
 menu_jump
@@ -365,6 +384,7 @@ draw_menu
         sta ptr3+1
         lda #0
         sta dm_i
+        sta dm_r
 dm_loop
         lda ptr3                        ; where the next item starts
         sta dm_next
@@ -383,7 +403,10 @@ dm_loop
         sta ptr3
         lda #>txt_music_off
         sta ptr3+1
-+       lda #GREY
++       lda dm_i
+        cmp menu_skip
+        beq dm_skip
+        lda #GREY
         sta text_col
         lda #CH_SPACE
         sta dm_mark
@@ -396,8 +419,9 @@ dm_loop
         sta dm_mark
 +       lda #MENU_ROW
         clc
-        adc dm_i
+        adc dm_r
         sta dm_row
+        inc dm_r
         tay
         ldx #MENU_COL-2
         lda dm_mark
@@ -405,6 +429,7 @@ dm_loop
         ldy dm_row
         ldx #MENU_COL
         jsr print
+dm_skip
         lda dm_next
         sta ptr3
         lda dm_next+1
@@ -430,7 +455,9 @@ dm_next  !word 0
 dm_mark  !byte 0
 dm_row   !byte 0
 dm_i     !byte 0
+dm_r     !byte 0
 menu_pos !byte 0
+menu_skip !byte $ff                     ; the hidden item, $ff for none
 
 ; show_page: the page at A (low), X (high), centred from row 1, until fire
 show_page
