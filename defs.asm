@@ -114,74 +114,14 @@ lvraw       = g_dstate + MAX_GATES       ; the level being played
 STATE_END   = lvraw + LV_SIZE
 !if STATE_END > $d000 { !error "the game state runs into the I/O area" }
 
-; VIC-II
-VIC_CR1     = $d011
-VIC_RASTER  = $d012
-VIC_SPREN   = $d015
-VIC_CR2     = $d016
-VIC_MEM     = $d018
-VIC_IRQ     = $d019
-VIC_IRQEN   = $d01a
-VIC_BORDER  = $d020
-VIC_BG      = $d021
-CR1_ON      = $1b
-CR1_OFF     = $0b
-CR2_HIRES   = $08
-
-; CIA
-CIA1_PRA    = $dc00
-CIA1_PRB    = $dc01
-CIA1_ICR    = $dc0d
-CIA2_ICR    = $dd0d
-
-; SID
-SID         = $d400
-SID_V1      = SID
-SID_V2      = SID + 7
-SID_V3      = SID + 14
-SID_VOL     = SID + 24
-
 ; KERNAL
-IRQVEC      = $0314
-SCNKEY      = $ff9f
-GETIN       = $ffe4
-SETLFS      = $ffba
-SETNAM      = $ffbd
-OPEN        = $ffc0
-CLOSE       = $ffc3
-CHKIN       = $ffc6
-CHKOUT      = $ffc9
-CLRCHN      = $ffcc
-CHRIN       = $ffcf
-CHROUT      = $ffd2
-LOAD        = $ffd5
-SAVE        = $ffd8
-READST      = $ffb7
-IRQ_EXIT    = $ea81
+IRQ_EXIT    = IRQ_EXIT_SHORT
 CPU_PORT    = $01
 MAP_NOBASIC = $36
 MAP_NORMAL  = $37
 LAST_DEVICE = $ba
 
 RASTER_BOT  = 250
-
-; colours
-BLACK = 0
-WHITE = 1
-RED = 2
-CYAN = 3
-PURPLE = 4
-GREEN = 5
-BLUE = 6
-YELLOW = 7
-ORANGE = 8
-BROWN = 9
-LRED = 10
-DGREY = 11
-GREY = 12
-LGREEN = 13
-LBLUE = 14
-LGREY = 15
 
 ; screen codes of the character set (assets_src/charset.aseprite)
 CH_SPACE    = 32
@@ -255,3 +195,9 @@ cur_v       = $3d
 blink       = $3e
 mode        = $3f                       ; MODE_*
 cur_gate    = $40
+
+; acmelib switches
+ACMELIB_WAIT_TMP   = tmp5
+ACMELIB_SFX_RESET  = 1
+ACMELIB_SFX_PULSE3 = 1
+ACMELIB_MUSIC_PREF = 1                  ; music_start / music_stop, the title tune an option

@@ -4,6 +4,7 @@
 ; Self-test: -DAUTOPLAY=1 plays the games of levels/selftest.asm with their
 ; recorded gate flips and checks each ending against tools/wj.
 
+!source "lib/acmelib/core/c64/hw.asm"
 !source "defs.asm"
 
 * = $0801
@@ -53,8 +54,8 @@ campaign_ptr
         bne -
 +       rts
 
-!source "irq.asm"
-!source "input.asm"
+!source "lib/acmelib/core/c64/irq.asm"
+!source "lib/acmelib/core/c64/input.asm"
 !source "sound.asm"
 !source "screen.asm"
 !source "sim.asm"

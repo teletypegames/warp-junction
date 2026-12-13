@@ -14,7 +14,7 @@ net_env     !byte IAC, TN_SB, 39, 2, 3  ; NEW-ENVIRON INFO USERVAR
             !text "WJ1"
             !byte IAC, TN_SE
 net_env_end
-net_hex     !text "0123456789abcdef"
+!source "lib/acmelib/core/c64/uci_hex.asm"
 
 w_ready     !text "WJ1 READY", 0
 w_hello     !text "HELLO ", 0

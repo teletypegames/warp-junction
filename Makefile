@@ -13,6 +13,8 @@ SRC    = main.asm
 SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm) $(wildcard levels/*.asm)
 WJ     = cd tools/wj && go run . -root ../..
 TARGET ?= $(PROJECT).prg
+
+include lib/acmelib/acmelib.mk
 DISK   = $(PROJECT).d64
 
 METADATA = $(firstword $(wildcard we.metadata.json metadata.json) we.metadata.json)
@@ -38,7 +40,7 @@ endif
 
 build: $(DISK)
 
-$(TARGET): $(SRCS)
+$(TARGET): $(SRCS) $(ACMELIB_SRCS)
 	$(ASM) -f cbm -o $(TARGET) $(SRC)
 
 # the release is the disk: the game keeps WJ.SAVE on it (cc1541 in CI, c1541 of VICE on a desktop)
