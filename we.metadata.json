@@ -7,5 +7,6 @@
   "repo": "https://git.teletypegames.org/games/warp-junction",
   "license": "MIT",
   "category": "game",
+  "directory_name": "WARPJUNCTION",
   "version": "1.0.2"
 }
